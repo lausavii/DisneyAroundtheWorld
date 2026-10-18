@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: disney-around-the-world
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: disney-around-the-world
+  template:
+    metadata:
+      labels:
+        app: disney-around-the-world
+    spec:
+      containers:
+        - name: disney-around-the-world
+          image: disney-around-the-world:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081

@@ -1,0 +1,13 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: disney-around-the-world
+spec:
+  type: ClusterIP
+  selector:
+    app: disney-around-the-world
+  ports:
+    - protocol: TCP
+      port: 8081
+      targetPort: 8081
