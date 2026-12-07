@@ -25,5 +25,7 @@ jobs:
       - name: Build and Test
         run: mvn clean verify
 
-      - name: Build Docker Image
-        run: docker build -t disney-around-the-world:latest .
+      - name: Build Container Image
+        run: |
+          mvn spring-boot:build-image \
+            -Dspring-boot.build-image.imageName=disney-around-the-world:latest
